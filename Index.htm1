@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earn Bot</title>
+
+  <script src="//libtl.com/sdk.js"
+          data-zone="11555427"
+          data-sdk="show_11555427"></script>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+    }
+
+    .container{
+      max-width:420px;
+      margin:auto;
+      padding:25px 18px;
+    }
+
+    .card{
+      background:#1e293b;
+      border-radius:18px;
+      padding:25px;
+      margin-top:20px;
+    }
+
+    h1{
+      margin-bottom:10px;
+    }
+
+    .balance{
+      font-size:32px;
+      font-weight:bold;
+      margin:20px 0;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      margin-top:12px;
+      border:0;
+      border-radius:12px;
+      background:#22c55e;
+      color:white;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:active{
+      transform:scale(.98);
+    }
+
+    .refer{
+      background:#3b82f6;
+    }
+
+    .withdraw{
+      background:#f59e0b;
+    }
+
+    .info{
+      margin-top:18px;
+      font-size:15px;
+      color:#cbd5e1;
+    }
+
+    .panel{
+      display:none;
+      margin-top:18px;
+      padding:18px;
+      background:#334155;
+      border-radius:14px;
+    }
+
+    input, select{
+      width:100%;
+      box-sizing:border-box;
+      padding:13px;
+      margin-top:10px;
+      border:0;
+      border-radius:10px;
+      font-size:15px;
+    }
+
+    .copy{
+      background:#6366f1;
+    }
+
+    .close{
+      background:#64748b;
+    }
+
+    .message{
+      margin-top:12px;
+      color:#86efac;
+      font-size:14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💰 Earn Bot</h1>
+
+  <div class="card">
+
+    <div>আপনার ব্যালেন্স</div>
+
+    <div class="balance">
+      ৳ <span id="balance">0</span>
+    </div>
+
+    <button onclick="watchAd()">
+      📺 Ad দেখুন
+    </button>
+
+    <button class="withdraw" onclick="openWithdraw()">
+      💳 Withdraw
+    </button>
+
+    <button class="refer" onclick="openRefer()">
+      👥 Refer & Earn
+    </button>
+
+    <div class="info">
+      মোট Ad দেখা হয়েছে: <span id="ads">0</span>
+    </div>
+
+    <div class="info">
+      মোট Refer: <span id="refers">0</span>
+    </div>
+
+    <!-- Withdraw Panel -->
+    <div class="panel" id="withdrawPanel">
+
+      <h3>💳 Withdraw</h3>
+
+      <select id="method">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+      </select>
+
+      <input
+        type="text"
+        id="number"
+        placeholder="আপনার মোবাইল নাম্বার">
+
+      <input
+        type="number"
+        id="amount"
+        placeholder="টাকার পরিমাণ">
+
+      <button onclick="submitWithdraw()">
+        Withdraw Request
+      </button>
+
+      <button class="close" onclick="closePanels()">
+        বন্ধ করুন
+      </button>
+
+      <div class="message" id="withdrawMessage"></div>
+
+    </div>
+
+    <!-- Refer Panel -->
+    <div class="panel" id="referPanel">
+
+      <h3>👥 Refer & Earn</h3>
+
+      <p>আপনার Referral Link</p>
+
+      <input
+        id="refLink"
+        type="text"
+        readonly>
+
+      <button class="copy" onclick="copyReferral()">
+        📋 Link Copy করুন
+      </button>
+
+      <p class="info">
+        বন্ধুদের আপনার Referral Link শেয়ার করুন।
+      </p>
+
+      <button class="close" onclick="closePanels()">
+        বন্ধ করুন
+      </button>
+
+      <div class="message" id="referMessage"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  let balance = 0;
+  let ads = 0;
+  let refers = 0;
+
+  function updateUI(){
+
+    document.getElementById("balance").innerText = balance;
+    document.getElementById("ads").innerText = ads;
+    document.getElementById("refers").innerText = refers;
+
+  }
+
+  function watchAd(){
+
+    if(typeof show_11555427 === "function"){
+      show_11555427();
+    }
+
+    ads++;
+    balance += 1;
+
+    updateUI();
+  }
+
+  function openWithdraw(){
+
+    document.getElementById("withdrawPanel").style.display = "block";
+    document.getElementById("referPanel").style.display = "none";
+
+  }
+
+  function openRefer(){
+
+    document.getElementById("referPanel").style.display = "block";
+    document.getElementById("withdrawPanel").style.display = "none";
+
+    let link =
+      window.location.origin +
+      window.location.pathname +
+      "?ref=" +
+      Math.random().toString(36).substring(2,8);
+
+    document.getElementById("refLink").value = link;
+
+  }
+
+  function closePanels(){
+
+    document.getElementById("withdrawPanel").style.display = "none";
+    document.getElementById("referPanel").style.display = "none";
+
+  }
+
+  function copyReferral(){
+
+    let input = document.getElementById("refLink");
+
+    navigator.clipboard.writeText(input.value);
+
+    document.getElementById("referMessage").innerText =
+      "Referral Link Copy হয়েছে!";
+
+  }
+
+  function submitWithdraw(){
+
+    let method = document.getElementById("method").value;
+    let number = document.getElementById("number").value.trim();
+    let amount = Number(document.getElementById("amount").value);
+
+    if(!number){
+      alert("মোবাইল নাম্বার দিন।");
+      return;
+    }
+
+    if(!amount || amount <= 0){
+      alert("সঠিক টাকার পরিমাণ দিন।");
+      return;
+    }
+
+    if(amount > balance){
+      alert("আপনার ব্যালেন্স যথেষ্ট নয়।");
+      return;
+    }
+
+    balance -= amount;
+    updateUI();
+
+    document.getElementById("withdrawMessage").innerText =
+      method + " নম্বরে ৳" + amount +
+      " Withdraw Request গ্রহণ করা হয়েছে।";
+
+  }
+
+</script>
+
+</body>
+</html>
